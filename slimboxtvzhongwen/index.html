@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>slimboxtv中文官网_轻量化电视直播应用评测_安卓电视盒子软件下载</title>
+<meta name="description" content="slimboxtv中文官网提供轻量化电视直播应用介绍、版本更新、安装指南与使用评测，覆盖安卓电视盒子、智能电视与低配置设备，内容持续更新。">
+<meta name="keywords" content="slimboxtv中文官网,电视直播应用,安卓电视盒子软件,智能电视应用,轻量直播播放器">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.slimboxtv-cn.example/">
+<meta property="og:title" content="slimboxtv中文官网_轻量化电视直播应用评测_安卓电视盒子软件下载">
+<meta property="og:description" content="slimboxtv中文官网：聚焦轻量、低占用、流畅的电视直播体验，提供版本资讯、安装指南与设备适配评测。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "slimboxtv中文官网",
+  "url": "https://www.slimboxtv-cn.example/",
+  "inLanguage": "zh-CN",
+  "description": "slimboxtv中文官网，提供轻量化电视直播应用的版本资讯、安装指南、设备评测与常见问题解答。",
+  "publisher": {
+    "@type": "Organization",
+    "name": "slimboxtv中文官网",
+    "url": "https://www.slimboxtv-cn.example/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "slimboxtv中文官网支持哪些设备？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "适用于主流安卓电视盒子、智能电视、投影设备与安卓平板，建议系统版本为 Android 7.0 及以上，低配置设备同样可流畅运行。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "安装后如何导入直播源？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可在应用内选择本地文件导入、地址订阅导入或扫码同步，导入完成后点击刷新频道列表即可。"
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-deep:#134b9e;
+  --brand-soft:#e8f1ff;
+  --accent:#f2704a;
+  --ink:#16202e;
+  --ink-2:#42536b;
+  --ink-3:#6d7f96;
+  --line:#dbe4ef;
+  --bg:#f6f9fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(22,32,46,.08);
+  --shadow-hover:0 14px 38px rgba(19,75,158,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  border-radius:6px;
+}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* Header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(160%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;
+}
+.logo{
+  font-weight:800;font-size:1.25rem;letter-spacing:.2px;
+  color:var(--brand-deep);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{
+  width:14px;height:14px;border-radius:4px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:inline-block;
+}
+.nav-toggle{
+  display:none;
+  background:var(--brand-soft);color:var(--brand-deep);
+  border:1px solid #c4d9f7;border-radius:10px;
+  padding:.45rem .8rem;font-size:.95rem;font-weight:600;cursor:pointer;
+}
+nav.primary ul{
+  list-style:none;display:flex;gap:1.35rem;margin:0;padding:0;flex-wrap:wrap;
+}
+nav.primary a{
+  color:var(--ink-2);font-weight:600;font-size:.96rem;padding:.2rem 0;
+  border-bottom:2px solid transparent;transition:color .2s,border-color .2s;
+}
+nav.primary a:hover,nav.primary a:focus{color:var(--brand-deep);border-color:var(--brand);text-decoration:none}
+nav.primary a.active{color:var(--brand-deep);border-color:var(--brand)}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(1000px 480px at 88% -8%, rgba(242,112,74,.20), transparent 62%),
+    radial-gradient(900px 460px at 6% 10%, rgba(31,111,235,.20), transparent 60%),
+    linear-gradient(160deg,#ffffff 0%,#eef5ff 100%);
+  border-bottom:1px solid var(--line);
+  padding:3.6rem 0 3.2rem;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.08fr .92fr;gap:2.6rem;align-items:center;
+}
+.eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;
+  color:var(--brand-deep);background:var(--brand-soft);
+  padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem;
+  border:1px solid #cfe1fb;
+}
+h1{
+  font-size:clamp(1.85rem,4.2vw,2.9rem);line-height:1.32;margin:0 0 1rem;
+  letter-spacing:-.4px;
+}
+h1 em{font-style:normal;color:var(--brand)}
+.hero p.lead{font-size:1.06rem;color:var(--ink-2);margin:0 0 1.6rem;max-width:44ch}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  font-weight:700;font-size:.98rem;padding:.78rem 1.5rem;border-radius:12px;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,111,235,.28)}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:#c4d9f7}
+.btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px);text-decoration:none}
+.hero-stats{display:flex;gap:1.8rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:1.35rem;color:var(--brand-deep);line-height:1.2}
+.hero-stats div span{font-size:.85rem;color:var(--ink-3)}
+.hero-card{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow);padding:1rem;overflow:hidden;
+}
+.hero-card figure{margin:0}
+.hero-card img{border-radius:14px;aspect-ratio:16/10;object-fit:cover}
+.hero-card figcaption{font-size:.83rem;color:var(--ink-3);padding:.7rem .3rem .2rem;text-align:center}
+
+/* Sections */
+section{padding:3.4rem 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:62ch;margin-bottom:2rem}
+.sec-head .kicker{
+  font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+  text-transform:uppercase;display:block;margin-bottom:.55rem;
+}
+h2{font-size:clamp(1.4rem,2.6vw,1.95rem);margin:0 0 .7rem;letter-spacing:-.3px}
+.sec-head p{color:var(--ink-2);margin:0}
+h3{font-size:1.08rem;margin:0 0 .5rem}
+p{margin:0 0 1rem}
+
+/* Feature grid */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:0 2px 10px rgba(22,32,46,.04);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#c4d9f7}
+.card .icon{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-deep);font-size:1.15rem;font-weight:800;
+  margin-bottom:.9rem;
+}
+.card p{color:var(--ink-2);font-size:.95rem;margin:0}
+
+/* Filter / 版本 */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;
+  margin-bottom:1.4rem;
+}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.45rem 1rem;border-radius:999px;font-size:.88rem;font-weight:600;
+  cursor:pointer;transition:.18s;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{position:relative}
+.search-box input{
+  width:min(300px,74vw);padding:.6rem 1rem;border-radius:10px;
+  border:1px solid var(--line);background:#fff;font-size:.92rem;font-family:inherit;color:var(--ink);
+}
+.search-box input::placeholder{color:var(--ink-3)}
+.ver-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;display:flex;flex-direction:column;gap:.6rem;
+  transition:transform .2s,box-shadow .2s;
+}
+.ver-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.ver-card .meta{display:flex;gap:.6rem;font-size:.8rem;color:var(--ink-3);flex-wrap:wrap}
+.tag{
+  display:inline-block;font-size:.75rem;font-weight:700;padding:.16rem .6rem;border-radius:999px;
+  background:var(--brand-soft);color:var(--brand-deep);border:1px solid #cfe1fb;
+}
+.tag.hot{background:#fff0eb;color:#b8441f;border-color:#f9cfbe}
+.ver-card p{font-size:.93rem;color:var(--ink-2);margin:0}
+.card-actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.4rem;align-items:center}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:9px;padding:.34rem .7rem;font-size:.83rem;font-weight:600;
+  cursor:pointer;transition:.18s;font-family:inherit;display:inline-flex;align-items:center;gap:.3rem;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-deep);background:var(--brand-soft)}
+.mini-btn.liked{background:#e8f6ee;border-color:#a8dfbe;color:#18794e}
+.mini-btn.saved{background:#fff4e5;border-color:#f6d3a1;color:#a2621a}
+.empty-note{
+  grid-column:1/-1;text-align:center;color:var(--ink-3);padding:2rem 1rem;
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fbfdff;
+}
+
+/* Guide steps */
+.steps{counter-reset:step;display:grid;gap:1rem}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.3rem 1.2rem 4.2rem;position:relative;
+  transition:box-shadow .2s,transform .2s;
+}
+.step:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:1.1rem;top:1.15rem;
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),#4a90f2);color:#fff;font-weight:800;
+}
+.step h3{font-size:1rem}
+.step p{font-size:.93rem;color:var(--ink-2);margin:0}
+
+/* News */
+.news-list{display:grid;gap:1rem}
+.news-item{
+  display:grid;grid-template-columns:110px 1fr;gap:1.1rem;align-items:start;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1.2rem;transition:border-color .2s,box-shadow .2s;
+}
+.news-item:hover{border-color:#c4d9f7;box-shadow:var(--shadow)}
+.news-date{
+  background:var(--brand-soft);color:var(--brand-deep);border-radius:12px;
+  text-align:center;padding:.55rem .3rem;font-weight:700;line-height:1.3;
+}
+.news-date span{display:block;font-size:.72rem;font-weight:600;color:var(--ink-3);letter-spacing:.06em}
+.news-item h3{font-size:1.02rem}
+.news-item p{font-size:.92rem;color:var(--ink-2);margin:0 0 .5rem}
+
+/* Specs table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{width:100%;border-collapse:collapse;min-width:520px;font-size:.93rem}
+th,td{padding:.85rem 1.1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--brand-soft);color:var(--brand-deep);font-weight:700}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f7fbff}
+
+/* FAQ */
+.faq-list{display:grid;gap:.75rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:1.05rem 1.2rem;font-size:1rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-family:inherit;transition:background .18s;
+}
+.faq-q:hover{background:#f7fbff}
+.faq-q .arrow{transition:transform .25s;color:var(--brand);font-size:1.1rem}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{
+  display:none;padding:0 1.2rem 1.15rem;color:var(--ink-2);font-size:.94rem;
+}
+.faq-item.open .faq-a{display:block}
+
+/* CTA band */
+.cta{
+  background:linear-gradient(135deg,#134b9e 0%,#1f6feb 55%,#3f8bf5 100%);
+  color:#fff;border-radius:22px;padding:2.6rem 2rem;text-align:center;
+  box-shadow:0 18px 44px rgba(19,75,158,.28);
+}
+.cta h2{color:#fff;margin-bottom:.7rem}
+.cta p{color:#dbe8fb;max-width:60ch;margin:0 auto 1.6rem}
+.cta .btn-white{background:#fff;color:var(--brand-deep)}
+.cta .btn-white:hover{background:#eaf2ff}
+.cta .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.cta .btn-outline:hover{background:rgba(255,255,255,.14)}
+
+/* Footer */
+footer.site{
+  background:#101a28;color:#a9bacf;padding:2.8rem 0 1.6rem;margin-top:0;
+}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+footer.site h4{color:#fff;font-size:.95rem;margin:0 0 .8rem;letter-spacing:.02em}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+footer.site a{color:#a9bacf;font-size:.9rem}
+footer.site a:hover{color:#fff;text-decoration:none}
+footer.site p{font-size:.9rem;color:#8ea2ba;max-width:36ch}
+.foot-bottom{
+  border-top:1px solid #24344a;padding-top:1.2rem;display:flex;justify-content:space-between;
+  gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#7d90a8;
+}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+  background:#16202e;color:#fff;padding:.7rem 1.25rem;border-radius:12px;
+  font-size:.9rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Back to top */
+.to-top{
+  position:fixed;right:22px;bottom:26px;z-index:60;
+  width:46px;height:46px;border-radius:14px;border:1px solid var(--line);
+  background:#fff;color:var(--brand-deep);font-size:1.1rem;font-weight:800;
+  cursor:pointer;box-shadow:var(--shadow);opacity:0;visibility:hidden;
+  transition:opacity .25s,transform .25s,visibility .25s;
+}
+.to-top.show{opacity:1;visibility:visible}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-soft)}
+
+/* Modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(16,26,40,.55);display:none;
+  align-items:center;justify-content:center;padding:1.2rem;z-index:100;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:18px;max-width:520px;width:100%;
+  padding:1.6rem;box-shadow:0 24px 60px rgba(0,0,0,.28);
+  max-height:86vh;overflow:auto;
+}
+.modal h3{margin-bottom:.6rem}
+.modal p{font-size:.94rem;color:var(--ink-2)}
+.modal .close-row{display:flex;justify-content:flex-end;margin-top:1.1rem}
+
+/* Reveal animation */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;gap:.35rem}
+  nav.primary{
+    display:none;width:100%;order:3;margin-top:.6rem;
+    border-top:1px solid var(--line);padding-top:.7rem;
+  }
+  nav.primary.open{display:block}
+  nav.primary ul{flex-direction:column;gap:.15rem}
+  nav.primary a{display:block;padding:.6rem .3rem;border-bottom:none;border-radius:8px}
+  nav.primary a:hover{background:var(--brand-soft)}
+  .nav-bar{flex-wrap:wrap}
+  .hero{padding:2.4rem 0 2.2rem}
+  .hero-stats{gap:1.2rem}
+  section{padding:2.5rem 0}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .news-item{grid-template-columns:1fr;gap:.7rem}
+  .news-date{display:flex;gap:.5rem;align-items:baseline;justify-content:flex-start;padding:.4rem .8rem}
+  .news-date span{display:inline}
+  .step{padding:1.1rem 1.1rem 1.1rem 3.7rem}
+  .step::before{left:.85rem;top:1rem;width:34px;height:34px}
+  .foot-grid{grid-template-columns:1fr;gap:1.6rem}
+  .cta{padding:2rem 1.2rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>slimboxtv中文官网</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">☰ 菜单</button>
+    <nav class="primary" id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features" class="active">应用特性</a></li>
+        <li><a href="#versions">版本资讯</a></li>
+        <li><a href="#guide">安装指南</a></li>
+        <li><a href="#news">动态点评</a></li>
+        <li><a href="#specs">设备适配</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">轻量化电视直播方案</span>
+        <h1>slimboxtv中文官网：让电视盒子直播回归<em>轻量流畅</em></h1>
+        <p class="lead">聚焦低占用、快速启动与稳定播控的电视直播体验，为安卓电视盒子、智能电视及投影设备提供清晰的结构化资讯、版本解读与安装指导。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#guide">查看安装指南</a>
+          <a class="btn btn-ghost" href="#versions">浏览版本资讯</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>28 MB</strong><span>安装包轻量体积</span></div>
+          <div><strong>Android 7+</strong><span>兼容系统版本</span></div>
+          <div><strong>1.2 秒</strong><span>冷启动参考耗时</span></div>
+        </div>
+      </div>
+      <div class="hero-card reveal">
+        <figure>
+          <img src="https://picsum.photos/seed/slimboxtv-hero/960/600" alt="slimboxtv 轻量电视直播应用在大屏电视上的频道列表界面示意" loading="eager" width="960" height="600">
+          <figcaption>大屏频道列表与播控界面示意：slimboxtv 强调清晰层级与遥控器友好交互</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Application Features</span>
+        <h2>为什么轻量化电视直播应用值得长期使用</h2>
+        <p>在电视盒子的日常使用中，系统资源往往被多个应用同时占用。slimboxtv 的产品思路是先做减法，再谈功能扩展，让直播观看这件高频小事保持顺滑稳定。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">⚡</div>
+          <h3>低内存占用</h3>
+          <p>精简播放内核与资源加载策略，持续播放时内存曲线平稳，避免长时间观看后出现的卡顿与强制退出。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">◎</div>
+          <h3>遥控器优先交互</h3>
+          <p>方向键三步到达频道、确认键快速切源，焦点高亮清晰可见，老人与家庭成员都能轻松上手。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">↻</div>
+          <h3>智能源切换</h3>
+          <p>支持多源顺序与优先级设置，当前线路异常时自动尝试备用源，减少手动干预带来的等待时间。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">⌘</div>
+          <h3>频道分组管理</h3>
+          <p>按类别整理直播频道，支持收藏置顶与快速检索，频道数量较多时仍能保持列表浏览效率。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">◈</div>
+          <h3>低配置设备友好</h3>
+          <p>针对入门级芯片与 1GB 内存设备优化渲染路径，界面层级简化，减少动画开销与图层叠加。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">✧</div>
+          <h3>持续版本维护</h3>
+          <p>围绕稳定性、解码兼容与界面易用性迭代，每次更新都附带清晰的变更说明与回退建议。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Versions -->
+  <section id="versions" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Releases</span>
+        <h2>版本资讯与更新说明</h2>
+        <p>使用标签或关键词筛选，快速定位与你设备相关的版本说明。以下内容围绕 slimboxtv 的版本节奏、兼容范围与使用建议展开，便于长期跟踪。</p>
+      </div>
+
+      <div class="toolbar reveal">
+        <div class="chips" role="group" aria-label="版本标签筛选">
+          <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="stable" aria-pressed="false">稳定版</button>
+          <button class="chip" data-filter="beta" aria-pressed="false">测试版</button>
+          <button class="chip" data-filter="fix" aria-pressed="false">修复说明</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="versionSearch" placeholder="搜索版本号或关键词，如 解码、遥控" aria-label="搜索版本资讯">
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="versionGrid">
+        <article class="ver-card reveal" data-tags="stable" data-text="3.8.2 稳定版 解码兼容 硬解 软解 高码率">
+          <div class="meta"><span class="tag">稳定版</span><span>3.8.2</span><span>2026-11-18</span></div>
+          <h3>解码兼容性增强</h3>
+          <p>优化高码率频道的硬件解码路径，在部分入门芯片上降低掉帧概率；新增软解兜底开关，方便手动切换。</p>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" data-count="126">👍 有帮助 <span class="num">126</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="ver-card reveal" data-tags="beta" data-text="3.9.0 测试版 新界面 频道管理 分组 标签">
+          <div class="meta"><span class="tag hot">测试版</span><span>3.9.0</span><span>2026-11-29</span></div>
+          <h3>频道分组体验改版</h3>
+          <p>重构分组侧栏结构，支持折叠与快速定位，长列表滚动更顺滑；同时开放分组顺序的手动调整能力。</p>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" data-count="98">👍 有帮助 <span class="num">98</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="ver-card reveal" data-tags="fix stable" data-text="3.8.1 修复 遥控 焦点 崩溃 退出 低内存">
+          <div class="meta"><span class="tag">修复说明</span><span>3.8.1</span><span>2026-10-27</span></div>
+          <h3>遥控焦点与稳定性修复</h3>
+          <p>修复方向键连续快速操作时焦点丢失的问题；改善低内存设备切换频道后的界面重绘表现。</p>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" data-count="173">👍 有帮助 <span class="num">173</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="ver-card reveal" data-tags="stable" data-text="3.8.0 稳定版 订阅源 导入 扫码 同步 播放">
+          <div class="meta"><span class="tag">稳定版</span><span>3.8.0</span><span>2026-09-30</span></div>
+          <h3>订阅源导入流程简化</h3>
+          <p>本地文件、地址订阅与扫码同步三种方式统一入口，导入后自动校验格式并给出可读的错误提示。</p>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" data-count="141">👍 有帮助 <span class="num">141</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="ver-card reveal" data-tags="beta" data-text="3.9.0 测试版 字幕 音轨 切换 播放器 界面">
+          <div class="meta"><span class="tag hot">测试版</span><span>3.9.0-beta2</span><span>2026-12-01</span></div>
+          <h3>音轨与字幕切换优化</h3>
+          <p>播放中调出面板即可切换音轨，字幕加载延迟明显降低；面板层级重新排序，操作路径更短。</p>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" data-count="67">👍 有帮助 <span class="num">67</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="ver-card reveal" data-tags="fix" data-text="3.7.6 修复 退出 后台 占用 内存 崩溃">
+          <div class="meta"><span class="tag">修复说明</span><span>3.7.6</span><span>2026-09-12</span></div>
+          <h3>后台驻留与内存回收修复</h3>
+          <p>退出播放后及时释放解码资源，减少与系统其他应用争抢内存的情况，长时间使用更稳定。</p>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" data-count="112">👍 有帮助 <span class="num">112</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote" hidden>没有找到匹配的版本条目，试试更换关键词或切换标签筛选。</p>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section id="guide">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Setup Guide</span>
+        <h2>四步完成安装与首次配置</h2>
+        <p>面向安卓电视盒子与智能电视，下面给出通用的安装路径。不同品牌系统的入口名称略有差异，但核心流程一致，按顺序操作即可。</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <h3>确认系统与存储</h3>
+          <p>进入设备设置查看系统版本，确认不低于 Android 7.0，并预留约 100MB 可用空间，避免安装过程中因空间不足中断。</p>
+        </div>
+        <div class="step reveal">
+          <h3>获取安装包</h3>
+          <p>通过设备浏览器访问官方发布页面，下载对应架构的安装包。下载完成后在文件管理器中确认文件体积与版本号一致。</p>
+        </div>
+        <div class="step reveal">
+          <h3>安装并授予必要权限</h3>
+          <p>若系统提示"未知来源应用"，需在安全设置中临时开启对应开关，安装完成后再按需关闭，保持设备安全基线。</p>
+        </div>
+        <div class="step reveal">
+          <h3>导入源并校验播放</h3>
+          <p>打开应用进入订阅管理，选择本地导入或地址订阅，完成后刷新频道列表，随机抽取几个频道测试解码与切换速度。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Insights</span>
+        <h2>动态点评与使用观察</h2>
+        <p>围绕轻量电视直播应用的使用习惯、设备适配与体验细节，整理值得留意的几个观察角度。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item reveal">
+          <div class="news-date"><span>2026</span>12/03</div>
+          <div>
+            <h3>大屏交互的取舍：信息密度与操作效率</h3>
+            <p>电视端与手机端最大的差异在于输入方式。遥控器只有有限按键，因此界面必须让高频动作集中在少数路径上。slimboxtv 在频道切换与源切换上刻意压缩层级，牺牲一部分装饰性信息换取操作确定性，这是大屏应用更稳妥的方向。</p>
+            <a href="#versions">查看关联版本 →</a>
+          </div>
+        </article>
+        <article class="news-item reveal">
+          <div class="news-date"><span>2026</span>11/21</div>
+          <div>
+            <h3>入门级盒子的流畅度从哪里来</h3>
+            <p>低配置设备的关键瓶颈通常不在解码本身，而在界面合成与内存抖动。减少不可见区域的渲染、避免频繁创建视图、控制列表复用，往往比堆叠功能更能带来体感提升。对于老旧盒子，轻量方案比功能全集更实用。</p>
+            <a href="#specs">查看设备适配建议 →</a>
+          </div>
+        </article>
+        <article class="news-item reveal">
+          <div class="news-date"><span>2026</span>11/08</div>
+          <div>
+            <h3>订阅源管理：稳定比数量更重要</h3>
+            <p>很多体验问题源于源本身的不稳定。建议定期做一次有效性检查，保留可用源并按延迟排序，同时为常看频道单独设置备用线路。管理成本不高，但对观看连续性的帮助非常直接。</p>
+            <a href="#guide">查看导入步骤 →</a>
+          </div>
+        </article>
+        <article class="news-item reveal">
+          <div class="news-date"><span>2026</span>10/25</div>
+          <div>
+            <h3>关于版本更新的理性预期</h3>
+            <p>并非所有更新都必须第一时间跟进。稳定版优先于测试版，尤其是客厅主力设备。若现版本使用顺畅，可先阅读更新说明再决定是否升级，并保留旧版本以便需要时回退。</p>
+            <a href="#faq">查看常见问题 →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specs -->
+  <section id="specs">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Compatibility</span>
+        <h2>设备适配与推荐配置</h2>
+        <p>不同设备的系统策略与硬件解码能力差异较大，下表给出常见设备类型的参考建议，便于快速判断是否适合使用轻量直播方案。</p>
+      </div>
+      <div class="table-wrap reveal">
+        <table>
+          <caption class="sr-only" style="position:absolute;left:-9999px">常见设备类型与配置建议对照表</caption>
+          <thead>
+            <tr><th>设备类型</th><th>建议系统</th><th>内存参考</th><th>体验说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>入门级安卓盒子</td><td>Android 7.0 及以上</td><td>1GB</td><td>可用，建议关闭后台常驻并启用精简界面</td></tr>
+            <tr><td>主流安卓盒子</td><td>Android 9.0 及以上</td><td>2GB</td><td>流畅，可开启自动切源与分组置顶</td></tr>
+            <tr><td>智能电视内置系统</td><td>Android TV 9.0+</td><td>2GB 及以上</td><td>体验良好，注意系统对第三方应用的权限限制</td></tr>
+            <tr><td>投影与微投设备</td><td>Android 9.0 及以上</td><td>2GB 及以上</td><td>流畅，建议使用硬解以降低发热与功耗</td></tr>
+            <tr><td>安卓平板</td><td>Android 8.0 及以上</td><td>3GB 及以上</td><td>触控与遥控均可，横屏体验更佳</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">FAQ</span>
+        <h2>常见问题解答</h2>
+        <p>汇总使用过程中最常遇到的疑问，点击问题即可展开查看说明。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">slimboxtv中文官网支持哪些设备？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="faq-a">适用于主流安卓电视盒子、智能电视、投影设备与安卓平板，建议系统版本为 Android 7.0 及以上。低配置设备同样可以运行，建议在设置中关闭不必要的后台驻留应用以保留内存。</div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">安装后如何导入直播源？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="faq-a">可在应用内选择本地文件导入、地址订阅导入或扫码同步三种方式。导入完成后点击刷新频道列表，若提示格式异常，请检查文件编码与地址是否完整可用。</div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">播放出现卡顿或黑屏怎么排查？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="faq-a">先确认是否为单一频道问题，再切换备用线路。若普遍卡顿，尝试在播放设置中切换硬解与软解；黑屏多为解码不兼容或源失效，可先排查源的有效性再考虑更换解码方式。</div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">如何设置频道收藏与置顶？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="faq-a">在频道列表中选中目标频道，长按确认键或调出操作面板，选择收藏即可加入置顶分组。收藏项会自动排在最前，便于高频频道快速访问。</div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">测试版和稳定版应该怎么选？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="faq-a">客厅主力设备建议长期使用稳定版。测试版适合愿意提前体验新功能并能接受偶发问题的用户，升级前建议记录当前版本号，便于出现问题时回退。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="start">
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2>开始你的轻量直播体验</h2>
+        <p>先阅读安装指南并确认设备适配，再选择合适的版本。稳定、低占用、易操作，是 slimboxtv中文官网 一直坚持的产品基线。</p>
+        <div class="hero-actions" style="justify-content:center">
+          <a class="btn btn-white" href="#guide">查看安装指南</a>
+          <button class="btn btn-outline" id="copyLinkBtn" type="button">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>slimboxtv中文官网</h4>
+        <p>聚焦轻量化电视直播应用的版本资讯、安装指导与设备适配参考，内容持续更新，帮助用户以更低的学习成本获得稳定体验。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#features">应用特性</a></li>
+          <li><a href="#versions">版本资讯</a></li>
+          <li><a href="#guide">安装指南</a></li>
+          <li><a href="#news">动态点评</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用参考</h4>
+        <ul>
+          <li><a href="#specs">设备适配</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#start">开始使用</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关键词索引</h4>
+        <ul>
+          <li><a href="#features">电视直播应用</a></li>
+          <li><a href="#specs">安卓电视盒子软件</a></li>
+          <li><a href="#versions">轻量直播播放器</a></li>
+          <li><a href="#news">智能电视应用</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 slimboxtv中文官网 · 内容仅供参考</span>
+      <span>页面信息最后更新：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var primaryNav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = primaryNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  primaryNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        primaryNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰ 菜单';
+      }
+      primaryNav.querySelectorAll('a').forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+    });
+  });
+
+  /* 版本筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#versionGrid .ver-card'));
+  var searchInput = document.getElementById('versionSearch');
+  var emptyNote = document.getElementById('emptyNote');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '').split(/\s+/);
+      var text = (card.getAttribute('data-text') || '').toLowerCase();
+      var matchTag = (currentFilter === 'all') || tags.indexOf(currentFilter) !== -1;
+      var matchKw = kw === '' || text.indexOf(kw) !== -1;
+      var show = matchTag && matchKw;
+      card.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    emptyNote.hidden = shown !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var base = parseInt(btn.getAttribute('data-count'),10);
+      var liked = btn.classList.toggle('liked');
+      numEl.textContent = liked ? (base + 1) : base;
+      showToast(liked ? '感谢反馈，已记录你的支持' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyLinkBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制到剪贴板');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('页面链接已复制到剪贴板'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 滚动揭示动画 */
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  }else{
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* 导航当前区块高亮 */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.primary a'));
+  if('IntersectionObserver' in window){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var id = entry.target.getAttribute('id');
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ spy.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
