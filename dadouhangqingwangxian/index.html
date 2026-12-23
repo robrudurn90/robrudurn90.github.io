@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大豆行情网仙踪林软件_大豆期货行情软件_农产品价格监测平台</title>
+<meta name="description" content="大豆行情网仙踪林软件，专注大豆期货现货行情监测、产区价格追踪与农产品数据可视化，为贸易商与种植户提供实时价格与市场分析。">
+<meta name="keywords" content="大豆行情网,仙踪林软件,大豆期货行情,现货报价,农产品行情监测">
+<link rel="canonical" href="https://www.dadouhangqing.example/">
+<meta property="og:title" content="大豆行情网仙踪林软件_大豆期货行情软件_农产品价格监测平台">
+<meta property="og:description" content="大豆行情网仙踪林软件，专注大豆期货现货行情监测与农产品价格追踪。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f6b4f;
+  --brand-dark:#154a36;
+  --brand-light:#e6f2ec;
+  --accent:#c8860d;
+  --accent-light:#fdf3e0;
+  --ink:#1b2420;
+  --ink-soft:#4a5650;
+  --line:#d8e2dc;
+  --bg:#f6faf8;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(24,60,45,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h1{font-size:clamp(1.6rem,4.2vw,2.6rem)}
+h2{font-size:clamp(1.35rem,2.8vw,1.9rem);color:var(--brand-dark)}
+h3{font-size:clamp(1.08rem,2vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+.section{padding:clamp(2.4rem,5vw,4.4rem) 0}
+.section-alt{background:#eef5f1}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.12em;
+  color:var(--brand);background:var(--brand-light);
+  padding:.32rem .8rem;border-radius:999px;margin-bottom:.9rem;font-weight:600;
+}
+/* 头部 */
+.site-header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;color:var(--brand-dark)}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),#2f9168);
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:800;
+}
+.logo small{display:block;font-size:.68rem;font-weight:500;color:var(--ink-soft);letter-spacing:.05em}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.55rem .85rem;font-size:.92rem;cursor:pointer;
+}
+.nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav a{
+  display:block;padding:.45rem .75rem;border-radius:9px;color:var(--ink-soft);
+  font-size:.94rem;font-weight:500;transition:.2s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+.nav a.active{background:var(--brand);color:#fff}
+/* 英雄 */
+.hero{
+  background:radial-gradient(circle at 82% 12%,#d9efe3 0,rgba(217,239,227,0) 55%),linear-gradient(160deg,#f3faf6,#e8f3ec);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;padding:clamp(2.2rem,5vw,4rem) 0}
+.hero h1 span{color:var(--brand)}
+.hero-lead{font-size:clamp(1rem,1.6vw,1.12rem);color:var(--ink-soft)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.3rem 0}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;border:0;cursor:pointer;
+  padding:.72rem 1.35rem;border-radius:11px;font-size:.96rem;font-weight:600;
+  background:var(--brand);color:#fff;transition:.2s;font-family:inherit;
+}
+.btn:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-dark);border:1px solid var(--line)}
+.btn-ghost:hover{background:var(--brand-light)}
+.hero-figure{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem;box-shadow:var(--shadow);
+}
+.hero-figure figcaption{font-size:.82rem;color:var(--ink-soft);margin-top:.6rem}
+.ticker{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1.2rem;
+}
+.ticker div{
+  background:#fff;border:1px solid var(--line);border-radius:11px;padding:.55rem .7rem;
+  font-size:.82rem;color:var(--ink-soft);
+}
+.ticker strong{display:block;font-size:1.02rem;color:var(--brand-dark)}
+.up{color:#c0392b}
+.down{color:#1e8449}
+/* 通用网格 */
+.grid{display:grid;gap:1.1rem}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+.cols-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;box-shadow:0 2px 10px rgba(24,60,45,.04);transition:.22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#b9dccb}
+.card h3{color:var(--brand-dark);margin-bottom:.45rem}
+.card p{color:var(--ink-soft);font-size:.94rem;margin-bottom:0}
+.card .num{
+  font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.08em;
+  display:block;margin-bottom:.35rem;
+}
+/* 数据表 */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{width:100%;border-collapse:collapse;min-width:620px;font-size:.93rem}
+th,td{padding:.78rem 1rem;text-align:left;border-bottom:1px solid #edf3f0}
+thead th{background:var(--brand-light);color:var(--brand-dark);font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#f7fbf9}
+tbody tr:last-child td{border-bottom:0}
+/* 筛选 */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.1rem}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+  border-radius:11px;padding:.45rem .8rem;flex:1 1 240px;
+}
+.search-box input{border:0;outline:0;font-size:.95rem;width:100%;font-family:inherit;background:transparent}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.38rem .9rem;font-size:.86rem;cursor:pointer;transition:.18s;font-family:inherit;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand-dark)}
+.tag[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.empty{color:var(--ink-soft);font-size:.94rem;padding:1rem 0}
+/* 新闻列表 */
+.news-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px dashed #ddE8e3}
+.news-item:last-child{border-bottom:0}
+.news-date{
+  flex:0 0 auto;width:64px;text-align:center;background:var(--brand-light);border-radius:10px;
+  padding:.4rem 0;color:var(--brand-dark);
+}
+.news-date b{display:block;font-size:1.15rem;line-height:1.2}
+.news-date span{font-size:.72rem}
+.news-body h3{font-size:1.02rem;margin-bottom:.3rem}
+.news-body p{font-size:.92rem;color:var(--ink-soft);margin:0}
+.news-meta{font-size:.8rem;color:#78857e;margin-top:.35rem}
+/* 评论/互动 */
+.action-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);
+  background:#fff;border-radius:10px;padding:.5rem .95rem;font-size:.9rem;cursor:pointer;
+  color:var(--ink-soft);font-family:inherit;transition:.18s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-dark)}
+.act.on{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark);font-weight:600}
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:.95rem 1.1rem;font-size:.98rem;
+  font-weight:600;color:var(--brand-dark);cursor:pointer;display:flex;justify-content:space-between;
+  gap:1rem;font-family:inherit;
+}
+.faq-q::after{content:"+";font-size:1.15rem;color:var(--accent)}
+.faq-item.open .faq-q::after{content:"−"}
+.faq-a{display:none;padding:0 1.1rem 1rem;color:var(--ink-soft);font-size:.93rem}
+.faq-item.open .faq-a{display:block}
+/* 页脚 */
+.site-footer{background:#143328;color:#c9dcd3;padding:clamp(2rem,4vw,3rem) 0 1.2rem;margin-top:auto}
+.site-footer a{color:#e2f0e9}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;font-size:1rem;margin:0 0 .7rem}
+.site-footer ul{list-style:none;margin:0;padding:0;font-size:.9rem;line-height:2}
+.site-footer p{font-size:.9rem;color:#a9c2b7}
+.footer-bottom{border-top:1px solid #24503e;margin-top:1.6rem;padding-top:1rem;font-size:.82rem;color:#93ada1;text-align:center}
+/* Toast / 弹窗 */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);
+  background:var(--brand-dark);color:#fff;padding:.7rem 1.3rem;border-radius:10px;
+  font-size:.92rem;opacity:0;pointer-events:none;transition:.28s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(15,38,29,.55);display:none;
+  place-items:center;padding:1rem;z-index:100;
+}
+.modal.show{display:grid}
+.modal-card{
+  background:#fff;border-radius:var(--radius);max-width:520px;width:100%;
+  padding:1.5rem;box-shadow:0 20px 60px rgba(0,0,0,.28);max-height:86vh;overflow:auto;
+}
+.modal-card h3{margin-bottom:.6rem;color:var(--brand-dark)}
+.modal-close{
+  float:right;border:0;background:var(--brand-light);color:var(--brand-dark);
+  border-radius:8px;padding:.25rem .6rem;cursor:pointer;font-family:inherit;
+}
+/* 回到顶部 */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.05rem;
+  box-shadow:var(--shadow);display:none;z-index:60;
+}
+.to-top.show{display:grid;place-items:center}
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .cols-4{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav{display:none;width:100%}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.2rem;padding:.5rem 0}
+  .header-inner{flex-wrap:wrap}
+  .cols-3,.cols-2,.cols-4{grid-template-columns:1fr}
+  .ticker{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .news-item{flex-direction:column;gap:.6rem}
+  .news-date{width:100%;display:flex;gap:.4rem;align-items:baseline;justify-content:center}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="大豆行情网仙踪林软件 首页">
+      <span class="logo-mark" aria-hidden="true">豆</span>
+      <span>大豆行情网仙踪林软件<small>农产品价格监测 · 数据可视化</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#service">功能</a></li>
+        <li><a href="#market">行情速览</a></li>
+        <li><a href="#quotes">报价查询</a></li>
+        <li><a href="#news">市场资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">现货 · 期货 · 产区 · 物流</span>
+        <h1><span>大豆行情网仙踪林软件</span>，让每一吨大豆的价格都有迹可循</h1>
+        <p class="hero-lead">大豆行情网仙踪林软件围绕大豆、豆粕与菜籽等油料作物的价格变动，整合产区分站报价、港口交货价、期货主力合约与深加工采购价，为贸易商、压榨企业和种植户提供一站式行情查询与数据看板。软件支持自定义预警、历史回放与报表导出，帮助用户在价格波动中快速做出判断。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#quotes">进入报价查询</a>
+          <a class="btn btn-ghost" href="#service">了解核心功能</a>
+        </div>
+        <div class="ticker" aria-label="今日行情摘要">
+          <div>国产黄大豆 均价<strong>4.62 元/公斤 <span class="up">↑0.3%</span></strong></div>
+          <div>进口大豆 到港价<strong>4 215 元/吨 <span class="down">↓0.7%</span></strong></div>
+          <div>豆粕 现货价<strong>3 168 元/吨 <span class="up">↑1.1%</span></strong></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=900&q=70" alt="大豆行情网仙踪林软件中的大豆期货与现货价格走势看板界面" width="900" height="600" loading="lazy">
+        <figcaption>行情看板实时汇总产区收购价、港口分销价与期货价格，按日、周、月多周期呈现。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 功能 -->
+  <section class="section" id="service">
+    <div class="wrap">
+      <span class="eyebrow">核心能力</span>
+      <h2>大豆行情网仙踪林软件的六项数据能力</h2>
+      <p style="max-width:60ch;color:var(--ink-soft)">软件以行情数据为核心，向上连接产区收购与物流成本，向下衔接压榨利润与下游需求，形成一个可追溯、可对比、可预警的价格体系。</p>
+      <div class="grid cols-3" style="margin-top:1.6rem">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>多源报价聚合</h3>
+          <p>接入东北产区、华北贸易商、沿海港口与南方饲企的报价样本，按地区、等级、水分与含油率分类展示，自动剔除异常值，保证均价可信。</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>期货现货联动</h3>
+          <p>同步展示大豆期货主力合约价格，计算基差与期现价差曲线，帮助贸易商判断套保窗口，减少因价格剧烈波动带来的成本风险。</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>价格预警推送</h3>
+          <p>支持按品种、地区、涨跌幅度设置阈值。当国产大豆或进口大豆到港价触及预警线，系统通过站内消息与邮件提醒，第一时间送达。</p>
+        </article>
+        <article class="card">
+          <span class="num">04</span>
+          <h3>历史数据回放</h3>
+          <p>提供近五年价格序列，可按年度、季节与天气事件回放，用于分析收割季、备货季与运输窗口对大豆成本的阶段性影响。</p>
+        </article>
+        <article class="card">
+          <span class="num">05</span>
+          <h3>压榨利润测算</h3>
+          <p>结合豆粕、豆油现货价与加工费，动态测算压榨利润，油厂可据此调整开机节奏，贸易商也能更清楚地理解豆价的支撑位置。</p>
+        </article>
+        <article class="card">
+          <span class="num">06</span>
+          <h3>数据报告导出</h3>
+          <p>一键导出当日或区间行情的表格与图表，格式适配周报与采购台账，减少人工整理数据的时间，让团队共享同一份价格口径。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行情速览 -->
+  <section class="section section-alt" id="market">
+    <div class="wrap">
+      <span class="eyebrow">区域行情</span>
+      <h2>主要产区与港口大豆价格速览</h2>
+      <p style="max-width:62ch;color:var(--ink-soft)">下表为大豆行情网仙踪林软件当日汇总的参考报价，用于展示价格区间与涨跌方向。实际成交价受水分、杂质、运输距离与账期影响，仅供参考。</p>
+      <div class="table-wrap" style="margin-top:1.4rem">
+        <table>
+          <caption class="visually-hidden" style="position:absolute;left:-9999px">大豆行情网仙踪林软件区域大豆报价表</caption>
+          <thead>
+            <tr><th scope="col">地区/站点</th><th scope="col">品种</th><th scope="col">参考价</th><th scope="col">较昨日</th><th scope="col">备注</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>黑龙江产区</td><td>国产黄大豆（蛋白 39%）</td><td>4 640 元/吨</td><td class="up">+12</td><td>收购进度平稳，贸易商随采随走</td></tr>
+            <tr><td>吉林产区</td><td>国产黄大豆（蛋白 40%）</td><td>4 720 元/吨</td><td class="up">+8</td><td>优质粮源偏紧，价格略有支撑</td></tr>
+            <tr><td>山东港口</td><td>进口大豆（到港）</td><td>4 215 元/吨</td><td class="down">-30</td><td>船期集中，库存小幅回升</td></tr>
+            <tr><td>广东港口</td><td>进口大豆（到港）</td><td>4 268 元/吨</td><td class="down">-22</td><td>饲料厂采购以刚需为主</td></tr>
+            <tr><td>河北集散地</td><td>国产黄大豆（贸易商）</td><td>4 690 元/吨</td><td>持平</td><td>购销清淡，报价维持稳定</td></tr>
+            <tr><td>华东油厂</td><td>豆粕（43% 蛋白）</td><td>3 168 元/吨</td><td class="up">+35</td><td>提货顺畅，压榨利润小幅改善</td></tr>
+            <tr><td>华中饲企</td><td>豆粕（43% 蛋白）</td><td>3 205 元/吨</td><td class="up">+28</td><td>备货节奏提前</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid cols-2" style="margin-top:1.6rem">
+        <article class="card">
+          <h3>产区价格为何出现分化</h3>
+          <p>东北产区优质高蛋白大豆的供应节奏与普通大豆并不一致，深加工与食品企业更青睐蛋白含量稳定的粮源，因此吉林、黑龙江之间的价差在收获后期容易拉开。大豆行情网仙踪林软件按蛋白等级拆分样本，避免用一个均价覆盖全部品质差异。</p>
+        </article>
+        <article class="card">
+          <h3>港口价格与运输成本</h3>
+          <p>港口大豆报价与船期、库存和物流节奏高度相关。当集中到港阶段库存回升，分销价格往往承压；而内陆运输紧张时，产区到销区的价差会明显扩大。关注港口库存变化，是判断进口大豆短期走向的重要参考。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 报价查询 + 筛选 -->
+  <section class="section" id="quotes">
+    <div class="wrap">
+      <span class="eyebrow">交互查询</span>
+      <h2>按品种与地区筛选大豆报价</h2>
+      <p style="max-width:62ch;color:var(--ink-soft)">输入关键词或点击标签，即可在大豆行情网仙踪林软件的报价列表中快速定位需要的品种与地区，筛选结果即时更新。</p>
+      <div class="toolbar" style="margin-top:1.2rem">
+        <label class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="quoteSearch" placeholder="搜索品种或地区，例如：黑龙江、豆粕、进口" aria-label="搜索报价">
+        </label>
+        <div class="tags" id="quoteTags" role="group" aria-label="报价标签筛选">
+          <button class="tag" data-tag="all" aria-pressed="true">全部</button>
+          <button class="tag" data-tag="国产" aria-pressed="false">国产大豆</button>
+          <button class="tag" data-tag="进口" aria-pressed="false">进口大豆</button>
+          <button class="tag" data-tag="豆粕" aria-pressed="false">豆粕</button>
+          <button class="tag" data-tag="港口" aria-pressed="false">港口</button>
+        </div>
+      </div>
+      <div class="grid cols-3" id="quoteList">
+        <article class="card" data-tags="国产 产区"><h3>黑龙江 国产黄大豆</h3><p>蛋白 39%，参考价 4 640 元/吨，较昨日上涨 12 元，收购进度平稳。</p></article>
+        <article class="card" data-tags="国产 产区"><h3>吉林 国产黄大豆</h3><p>蛋白 40%，参考价 4 720 元/吨，优质粮源偏紧，价格获得支撑。</p></article>
+        <article class="card" data-tags="进口 港口"><h3>山东港口 进口大豆</h3><p>到港价 4 215 元/吨，较昨日回落 30 元，船期集中带来阶段压力。</p></article>
+        <article class="card" data-tags="进口 港口"><h3>广东港口 进口大豆</h3><p>到港价 4 268 元/吨，饲料厂以刚需采购为主，成交节奏平缓。</p></article>
+        <article class="card" data-tags="豆粕 油厂"><h3>华东油厂 豆粕</h3><p>43% 蛋白，参考价 3 168 元/吨，提货顺畅，压榨利润小幅改善。</p></article>
+        <article class="card" data-tags="豆粕 饲企"><h3>华中饲企 豆粕</h3><p>43% 蛋白，参考价 3 205 元/吨，下游备货节奏有所提前。</p></article>
+        <article class="card" data-tags="国产 集散地"><h3>河北集散地 国产大豆</h3><p>贸易商报价 4 690 元/吨，购销清淡，价格维持稳定。</p></article>
+        <article class="card" data-tags="豆粕 港口"><h3>南方港口 豆粕分销</h3><p>分销价 3 240 元/吨，受运费与库存节奏影响，报价小幅波动。</p></article>
+        <article class="card" data-tags="进口 油厂"><h3>北方油厂 进口大豆</h3><p>入厂价 4 190 元/吨，压榨开工率稳定，采购以合同货源为主。</p></article>
+      </div>
+      <p class="empty" id="quoteEmpty" hidden>没有找到匹配的报价，请尝试更换关键词或点击“全部”。</p>
+      <div class="action-row">
+        <button class="act" id="likeBtn" aria-pressed="false">👍 有用 <span id="likeCount">128</span></button>
+        <button class="act" id="favBtn" aria-pressed="false">⭐ 收藏行情页</button>
+        <button class="act" id="copyBtn">🔗 复制本页链接</button>
+        <button class="act" id="shareBtn">📮 分享提示</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section class="section section-alt" id="news">
+    <div class="wrap">
+      <span class="eyebrow">市场观察</span>
+      <h2>大豆行情与农产品市场资讯</h2>
+      <p style="max-width:62ch;color:var(--ink-soft)">大豆行情网仙踪林软件每日整理与豆价相关的产区动态、进口到港、压榨利润与下游需求变化，帮助读者把分散的信息连成一条清晰的价格逻辑。</p>
+      <div style="margin-top:1.2rem">
+        <article class="news-item">
+          <div class="news-date"><b>03</b><span>12月</span></div>
+          <div class="news-body">
+            <h3>东北产区收购节奏趋于平稳，优质高蛋白粮源受青睐</h3>
+            <p>随着收获进入尾声，产区收购价格逐步稳定。深加工企业对蛋白含量的要求提高，优质粮源与普通粮源的价差有所扩大，贸易商更倾向于按需采购，避免库存积压。</p>
+            <div class="news-meta">产区动态 · 阅读约 2 分钟</div>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>02</b><span>12月</span></div>
+          <div class="news-body">
+            <h3>港口进口大豆到港集中，分销价格出现小幅回落</h3>
+            <p>近期船期较为集中，沿海港口库存有所回升。由于饲料厂采购以刚需为主，分销报价承压回调。分析与行情监测数据显示，港口库存水平仍是判断进口大豆短期走势的核心变量。</p>
+            <div class="news-meta">港口物流 · 阅读约 3 分钟</div>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>01</b><span>12月</span></div>
+          <div class="news-body">
+            <h3>豆粕现货价格小幅走强，压榨利润获得修复</h3>
+            <p>下游饲企备货节奏提前，豆粕现货成交有所改善，华东与华中报价同步上调。油厂开机率保持稳定，压榨利润较上月有所修复，对大豆采购形成一定心理支撑。</p>
+            <div class="news-meta">压榨利润 · 阅读约 2 分钟</div>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>28</b><span>11月</span></div>
+          <div class="news-body">
+            <h3>大豆行情网仙踪林软件上线基差看板，期现联动更直观</h3>
+            <p>新版本在行情页新增基差与期现价差曲线模块，用户可选择近月与主力合约对比，查看不同地区基差的历史分位，为套保与采购时点的选择提供更直接的依据。</p>
+            <div class="news-meta">产品更新 · 阅读约 2 分钟</div>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>26</b><span>11月</span></div>
+          <div class="news-body">
+            <h3>运输窗口影响产区到销区价差，合理规划出货节奏</h3>
+            <p>冬季运输成本与运力波动，往往让产区到销区的价差在短期内放大。对贸易商而言，结合行情软件中的运费参考与到货节奏，安排出货与库存，能够有效减少被动降价的风险。</p>
+            <div class="news-meta">物流成本 · 阅读约 3 分钟</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使用方法 -->
+  <section class="section" id="usage">
+    <div class="wrap">
+      <span class="eyebrow">使用指南</span>
+      <h2>三步建立属于你的大豆行情监测体系</h2>
+      <div class="grid cols-3" style="margin-top:1.4rem">
+        <article class="card">
+          <span class="num">第一步</span>
+          <h3>订阅关注的品种与地区</h3>
+          <p>在报价页选择常用品种，如国产黄大豆、进口大豆与豆粕，并勾选常采购的区域。订阅后，首页会优先展示相关报价，减少无关信息的干扰。</p>
+        </article>
+        <article class="card">
+          <span class="num">第二步</span>
+          <h3>设置合理的价格预警</h3>
+          <p>根据自身的采购成本与销售计划设定涨跌幅阈值。当行情触及阈值时，系统会提醒用户复核价格变动原因，避免错过采购或出货的时间窗口。</p>
+        </article>
+        <article class="card">
+          <span class="num">第三步</span>
+          <h3>导出数据并入采购台账</h3>
+          <p>每周导出区间行情与历史对比，附在采购台账中。长期坚持后，团队可以形成统一的价格口径，减少因数据来源不同造成的沟通成本。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="wrap">
+      <span class="eyebrow">常见问题</span>
+      <h2>关于大豆行情网仙踪林软件的问答</h2>
+      <div style="margin-top:1.2rem">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">行情报价的数据来源有哪些？</button>
+          <div class="faq-a">报价样本来自产区收购点、贸易商、港口分销商与油厂采购部门，按品种、等级与水分分类汇总后计算均价，并保留原始区间，方便用户判断价格的真实分布。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">软件中的价格与我的实际成交价有差异，正常吗？</button>
+          <div class="faq-a">差异通常来自水分、杂质、蛋白含量、运输距离与账期等因素。软件提供的是区域参考区间，实际成交仍需以双方合同约定为准，建议结合自身品质与账期做适当修正。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">期货价格与现货价格如何配合使用？</button>
+          <div class="faq-a">现货代表当期贸易与加工的真实成交，期货反映对未来供需的预期。通过基差与期现价差曲线，可以判断当前价格偏高还是偏低，从而为套保与采购时点提供参考。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">价格预警推送支持哪些方式？</button>
+          <div class="faq-a">目前支持站内消息与邮件提醒。用户可分别设置品种、地区与涨跌幅阈值，也可以为不同业务线建立独立的预警规则，便于团队分工使用。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">历史行情可以追溯到多久？</button>
+          <div class="faq-a">常规浏览支持近五年的价格序列，并可切换日、周、月周期查看。对于季节性与天气事件相关的对比分析，建议结合多年同期数据进行观察。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">数据报告能否直接用于周报？</button>
+          <div class="faq-a">可以。导出的表格与图表按统一模板整理，包含区间报价、涨跌幅度与对比说明，可直接作为周报或采购台账的附件使用，也可在此基础上再做精简。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <span class="eyebrow">联系我们</span>
+      <h2>获取大豆行情网仙踪林软件的使用支持</h2>
+      <p style="max-width:62ch;color:var(--ink-soft)">如果你的团队需要对接产区报价、定制地区行情看板或批量导出历史数据，欢迎通过以下方式联系。我们会根据业务场景提供相应的数据方案建议。</p>
+      <div class="grid cols-3" style="margin-top:1.4rem">
+        <article class="card">
+          <h3>数据对接咨询</h3>
+          <p>针对贸易公司、压榨企业与饲料集团的报价样本接入与字段映射，提供一对一说明。</p>
+        </article>
+        <article class="card">
+          <h3>行情看板定制</h3>
+          <p>按业务区域与品种组合搭建专属看板，支持涨跌着色、区间对比与预警规则配置。</p>
+        </article>
+        <article class="card">
+          <h3>培训与使用指导</h3>
+          <p>为采购、销售与风控团队提供软件操作培训，帮助团队统一价格口径与分析习惯。</p>
+        </article>
+      </div>
+      <div class="action-row">
+        <button class="act" id="reportBtn">🚩 反馈报价问题</button>
+        <button class="act" id="submitBtn">✉️ 提交需求入口</button>
+      </div>
+      <p style="font-size:.86rem;color:var(--ink-soft);margin-top:1rem">服务时间：工作日 8:30–18:00 · 邮箱：service@dadouhangqing.example</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>大豆行情网仙踪林软件</h4>
+        <p>专注大豆与油料作物的价格监测，覆盖产区、港口、油厂与饲料企业，为农产品贸易与加工提供可靠的数据参考。</p>
+      </div>
+      <div>
+        <h4>行情频道</h4>
+        <ul>
+          <li><a href="#market">区域行情速览</a></li>
+          <li><a href="#quotes">品种报价筛选</a></li>
+          <li><a href="#news">市场资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>软件能力</h4>
+        <ul>
+          <li><a href="#service">多源报价聚合</a></li>
+          <li><a href="#service">期货现货联动</a></li>
+          <li><a href="#service">压榨利润测算</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#usage">使用指南</a></li>
+          <li><a href="#contact">联系与反馈</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 大豆行情网仙踪林软件 · 农产品价格监测与数据可视化平台 · 页面报价为参考区间，不构成交易建议
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="关闭">✕</button>
+    <h3 id="modalTitle">提示</h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 报价筛选 */
+  var searchInput=document.getElementById('quoteSearch');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#quoteList .card'));
+  var tags=Array.prototype.slice.call(document.querySelectorAll('#quoteTags .tag'));
+  var emptyTip=document.getElementById('quoteEmpty');
+  var activeTag='all';
+
+  function applyFilter(){
+    var kw=searchInput.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var tagsStr=card.getAttribute('data-tags')||'';
+      var text=(card.textContent||'').toLowerCase();
+      var tagOk=activeTag==='all'||tagsStr.indexOf(activeTag)>-1;
+      var kwOk=!kw||text.indexOf(kw)>-1;
+      var show=tagOk&&kwOk;
+      card.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    emptyTip.hidden=visible>0;
+  }
+  searchInput.addEventListener('input',applyFilter);
+  tags.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      activeTag=btn.getAttribute('data-tag');
+      tags.forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});
+      applyFilter();
+    });
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 点赞 */
+  var likeBtn=document.getElementById('likeBtn');
+  var likeCount=document.getElementById('likeCount');
+  var liked=false;
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;
+    likeBtn.classList.toggle('on',liked);
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+    likeCount.textContent=liked?129:128;
+    showToast(liked?'感谢反馈，已标记为有用':'已取消标记');
+  });
+
+  /* 收藏 */
+  var favBtn=document.getElementById('favBtn');
+  var faved=false;
+  favBtn.addEventListener('click',function(){
+    faved=!faved;
+    favBtn.classList.toggle('on',faved);
+    favBtn.setAttribute('aria-pressed',faved?'true':'false');
+    favBtn.textContent=faved?'⭐ 已收藏':'⭐ 收藏行情页';
+    showToast(faved?'行情页已加入收藏':'已取消收藏');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=window.location.href.split('#')[0];
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      },function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      var tmp=document.createElement('textarea');
+      tmp.value=url;document.body.appendChild(tmp);tmp.select();
+      try{document.execCommand('copy');showToast('链接已复制到剪贴板');}
+      catch(err){showToast('复制失败，请手动复制地址栏链接');}
+      document.body.removeChild(tmp);
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    openModal('分享行情页',
+      '<p>可将本页链接分享给采购或销售同事，便于同步当日大豆报价与区域涨跌情况。</p>'+
+      '<p style="color:#4a5650;font-size:.9rem">提示：分享前请确认对方需要使用同一数据口径，避免因品质与账期差异造成误读。</p>');
+  });
+
+  /* 弹窗 */
+  var modal=document.getElementById('modal');
+  var modalTitle=document.getElementById('modalTitle');
+  var modalBody=document.getElementById('modalBody');
+  function openModal(title,html){
+    modalTitle.textContent=title;
+    modalBody.innerHTML=html;
+    modal.classList.add('show');
+    document.getElementById('modalClose').focus();
+  }
+  function closeModal(){modal.classList.remove('show');}
+  document.getElementById('modalClose').addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('show'))closeModal();});
+
+  document.getElementById('reportBtn').addEventListener('click',function(){
+    openModal('反馈报价问题',
+      '<p>如发现某地区报价与实际成交价差异较大，请说明地区、品种与大致成交区间，我们将安排复核。</p>'+
+      '<p style="font-size:.9rem;color:#4a5650">反馈邮箱：service@dadouhangqing.example（请注明“报价反馈”）。</p>');
+  });
+  document.getElementById('submitBtn').addEventListener('click',function(){
+    openModal('提交需求入口',
+      '<p>请简要描述你的业务场景：需要接入的品种与地区、希望关注的涨跌提醒，以及数据导出的使用方式。</p>'+
+      '<p style="font-size:.9rem;color:#4a5650">提交邮箱：service@dadouhangqing.example（请注明“需求提交”）。</p>');
+  });
+
+  /* FAQ 折叠 */
+  var faqItems=Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var btn=item.querySelector('.faq-q');
+    btn.addEventListener('click',function(){
+      var isOpen=item.classList.contains('open');
+      faqItems.forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 导航高亮 */
+  var sections=Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  function markActive(){
+    var pos=window.scrollY+120;
+    var current='';
+    sections.forEach(function(sec){
+      if(sec.offsetTop<=pos) current=sec.id;
+    });
+    navLinks.forEach(function(a){
+      var href=a.getAttribute('href')||'';
+      a.classList.toggle('active',href==='#'+current);
+    });
+  }
+  window.addEventListener('scroll',markActive,{passive:true});
+  markActive();
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"大豆行情网仙踪林软件",
+  "url":"https://www.dadouhangqing.example/",
+  "description":"大豆行情网仙踪林软件，专注大豆期货现货行情监测、产区价格追踪与农产品数据可视化。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.dadouhangqing.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"大豆行情网仙踪林软件",
+  "url":"https://www.dadouhangqing.example/",
+  "email":"service@dadouhangqing.example",
+  "description":"提供大豆及油料作物行情监测、区域报价与压榨利润测算的数据软件服务。"
+}
+</script>
+</body>
+</html>
